@@ -43,11 +43,7 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 const uri = process.env.MONGODB_URI;
 
-mongoose
-  .connect(uri, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
+mongoose.connect(uri)
   .then(() => {
     console.log('Connected to MongoDB');
     app.listen(PORT, () => {
