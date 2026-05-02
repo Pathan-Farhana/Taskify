@@ -1,0 +1,14 @@
+# node
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Vite / build
+dist/
+.vite/
+*.log
+
+# environment
+.env
+server/.env
+client/.env

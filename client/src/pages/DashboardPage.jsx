@@ -7,6 +7,7 @@ const DashboardPage = () => {
   const { tasks, projects, loading } = useContext(DataContext);
 
   const stats = useMemo(() => {
+    if (!Array.isArray(tasks)) return { total: 0, inProgress: 0, completed: 0, overdue: 0 };
     const now = new Date();
     const total = tasks.length;
     const inProgress = tasks.filter((task) => task.status === 'in_progress').length;
@@ -15,9 +16,13 @@ const DashboardPage = () => {
     return { total, inProgress, completed, overdue };
   }, [tasks]);
 
-  const myTasks = useMemo(() => tasks.filter((task) => task.assignee?._id === user.id), [tasks, user.id]);
+  const myTasks = useMemo(() => {
+    if (!Array.isArray(tasks)) return [];
+    return tasks.filter((task) => task.assignee?._id === user.id);
+  }, [tasks, user.id]);
 
   const projectProgress = useMemo(() => {
+    if (!Array.isArray(projects)) return [];
     return projects.map((project) => {
       const projectTasks = tasks.filter((task) => task.project?._id === project._id);
       const done = projectTasks.filter((task) => task.status === 'done').length;
